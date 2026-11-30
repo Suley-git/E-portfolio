@@ -1,2 +1,2 @@
 # E-portfolio
-git init
+# C'est mon portfolio
