@@ -15,9 +15,9 @@
     </head>
     <body class="d-flex flex-column min-vh-100">
 
-        <nav class="navbar navbar-expand verre sticky-top m-3">
+        <nav class="navbar navbar-expand verre sticky-top">
             <div class="container flex-wrap">
-                <a class="navbar-brand fw-bold titre-degrade" href="{{ path('app_accueil') }}">Suleyman D.</a>
+                <a class="navbar-brand fw-bold" href="{{ path('app_accueil') }}">Suleyman D.</a>
                 <ul class="navbar-nav flex-wrap me-auto">
                     <li class="nav-item"><a class="nav-link {{ app.current_route == 'app_accueil' ? 'active' }}" href="{{ path('app_accueil') }}">Accueil</a></li>
                     <li class="nav-item"><a class="nav-link {{ app.current_route == 'app_loisirs' ? 'active' }}" href="{{ path('app_loisirs') }}">Loisirs</a></li>
@@ -26,10 +26,12 @@
                     <li class="nav-item"><a class="nav-link {{ app.current_route == 'app_inscription' ? 'active' }}" href="{{ path('app_inscription') }}">Inscription</a></li>
                 </ul>
                 {# interrupteur de langue : traduit tout le site avec Google Traduction #}
-                <div class="langue notranslate" onclick="traduire()">
+                <div class="langue notranslate d-flex gap-1" onclick="traduire()">
                     <span id="fr" class="actif">FR</span>
                     <span id="en">EN</span>
                 </div>
+                {# mode sombre / clair, le choix est gardé dans le navigateur #}
+                <button class="btn btn-sm btn-verre ms-2" onclick="changerMode()">Mode sombre</button>
             </div>
         </nav>
 
@@ -37,18 +39,30 @@
             {% block body %}{% endblock %}
         </main>
 
-        <footer class="verre text-center py-3 m-3 small">
+        <footer class="verre text-center py-3 small">
             © {{ 'now'|date('Y') }} Suleyman Dja-Bouabdallah - Tous droits réservés.
             Toute reproduction, même partielle, est interdite sans autorisation.
+            <br>
+            <a href="https://github.com/Suley-git" target="_blank">GitHub</a>
         </footer>
 
         <div id="google_translate_element" class="d-none"></div>
         <script>
-            const anglais = document.cookie.includes('googtrans=/fr/en');
+            // var et pas const : Turbo relance ce script à chaque page
+            var anglais = document.cookie.includes('googtrans=/fr/en');
             if (anglais) {
                 document.getElementById('fr').classList.remove('actif');
                 document.getElementById('en').classList.add('actif');
             }
+
+            if (localStorage.getItem('mode') === 'sombre') {
+                document.body.classList.add('sombre');
+            }
+            function changerMode() {
+                document.body.classList.toggle('sombre');
+                localStorage.setItem('mode', document.body.classList.contains('sombre') ? 'sombre' : 'clair');
+            }
+
             function traduire() {
                 if (anglais) {
                     document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';

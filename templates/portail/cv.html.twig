@@ -3,13 +3,20 @@
 {% block title %}Mon CV{% endblock %}
 
 {% block body %}
-    <header class="verre text-center p-4 mb-4">
-        <h1 class="titre-degrade fw-bold">{{ poste }}</h1>
-        <p class="lead mb-0">Suleyman DJA-BOUABDALLAH, {{ age }} ans</p>
+    <header class="verre p-4 mb-4 d-flex align-items-center justify-content-between">
+        <div>
+            <h1 class="fw-bold">{{ poste }}</h1>
+            <p class="lead mb-0">Suleyman DJA-BOUABDALLAH, {{ age }} ans</p>
+        </div>
+        {# QR code vers mon GitHub : on le scanne depuis le CV imprimé #}
+        <div class="text-center small">
+            <img id="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data={{ 'https://github.com/Suley-git/E-portfolio'|url_encode }}" alt="QR code vers mon GitHub" width="110" height="110">
+            <div>Scannez-moi</div>
+        </div>
     </header>
 
     <section class="card p-4 mb-4">
-        <h2 class="h4 titre-degrade">Formations</h2>
+        <h2 class="h4">Formations</h2>
         <ul class="mb-0">
             {% for formation in formations %}
                 <li><strong>{{ formation.date }}</strong> : {{ formation.titre }}</li>
@@ -18,7 +25,7 @@
     </section>
 
     <section class="card p-4 mb-4">
-        <h2 class="h4 titre-degrade">Expériences Professionnelles</h2>
+        <h2 class="h4">Expériences Professionnelles</h2>
         <ul class="mb-0">
             {% for experience in experiences %}
                 <li><strong>{{ experience.date }}</strong> : {{ experience.titre }}</li>
@@ -27,7 +34,7 @@
     </section>
 
     <section class="card p-4 mb-4">
-        <h2 class="h4 titre-degrade">Compétences</h2>
+        <h2 class="h4">Compétences</h2>
         <ul class="mb-0">
             {% for competence in competences %}
                 <li>{{ competence }}</li>
@@ -37,6 +44,10 @@
 
     {# venu du formulaire (/cv?imprimer=1) : on ouvre l'impression #}
     {% if app.request.query.get('imprimer') %}
-        <script>window.print();</script>
+        <script>
+            // on attend que le QR code soit chargé pour qu'il soit dans le PDF
+            var qr = document.getElementById('qr');
+            if (qr.complete) { window.print(); } else { qr.onload = () => window.print(); }
+        </script>
     {% endif %}
 {% endblock %}

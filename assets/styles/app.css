@@ -5,91 +5,63 @@ body {
     top: 0 !important; /* Google Traduction décale la page, on l'annule */
 }
 
-/* effet verre dépoli : blanc transparent + flou */
+/* cartes et menu en blanc transparent */
 .verre, .card {
-    background: rgba(255, 255, 255, 0.45);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    border-radius: 16px;
-}
-
-.navbar .nav-link {
-    color: #2d2d3a;
-    border-radius: 8px;
-    transition: background 0.2s;
-}
-.navbar .nav-link:hover, .navbar .nav-link.active {
     background: rgba(255, 255, 255, 0.6);
-    color: #6a11cb;
+    border: none;
+    border-radius: 12px;
 }
 
-/* bouton principal en dégradé, qui change de couleur au survol */
+h1 {
+    color: #5a2ca0;
+}
+
+.navbar .nav-link:hover, .navbar .nav-link.active {
+    color: #5a2ca0;
+    font-weight: bold;
+}
+
+/* boutons violets qui foncent au survol */
 .btn-degrade {
-    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    background: #6a3fc1;
     color: white;
-    border: none;
-    border-radius: 20px;
-    transition: background 0.3s, transform 0.2s;
 }
 .btn-degrade:hover {
-    background: linear-gradient(90deg, #2575fc, #00c6fb);
+    background: #4a2590;
     color: white;
-    transform: translateY(-2px);
 }
 
-/* bouton secondaire en verre */
 .btn-verre {
-    background: rgba(255, 255, 255, 0.5);
-    color: #6a11cb;
-    border: 1px solid #6a11cb;
-    border-radius: 20px;
-    transition: background 0.3s, color 0.3s;
+    border: 1px solid #6a3fc1;
+    color: #6a3fc1;
 }
 .btn-verre:hover {
-    background: #6a11cb;
+    background: #6a3fc1;
     color: white;
 }
 
-/* interrupteur FR | EN */
-.langue {
-    display: flex;
-    background: rgba(255, 255, 255, 0.5);
-    border-radius: 20px;
-    padding: 3px;
-    cursor: pointer;
-    user-select: none;
-}
+/* bouton FR | EN */
 .langue span {
-    padding: 2px 12px;
-    border-radius: 20px;
-    font-size: 0.85rem;
+    padding: 2px 10px;
+    border-radius: 6px;
+    cursor: pointer;
     font-weight: bold;
-    color: #6a11cb;
-    transition: background 0.3s, color 0.3s;
+    color: #6a3fc1;
 }
 .langue span.actif {
-    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    background: #6a3fc1;
     color: white;
-}
-
-.titre-degrade {
-    background: linear-gradient(90deg, #6a11cb, #2575fc);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
 }
 
 .carte-img {
     height: 200px;
     object-fit: cover;
-    border-radius: 16px 16px 0 0;
 }
 
 .preuve-img {
     height: 200px;
     object-fit: contain;
     background: white;
-    border-radius: 16px 16px 0 0;
 }
 
 /* cache la barre ajoutée par Google Traduction */
@@ -104,5 +76,29 @@ iframe.skiptranslate, .goog-te-banner-frame {
     }
     body, .card {
         background: white !important;
+        color: black !important;
     }
+}
+
+/* mode sombre */
+body.sombre {
+    background: linear-gradient(135deg, #1e1b2e, #2d1f4a, #14304a) fixed;
+    color: #e8e6f0;
+}
+.sombre .verre, .sombre .card {
+    background: rgba(0, 0, 0, 0.35);
+    color: #e8e6f0;
+}
+.sombre h1, .sombre .navbar-brand, .sombre .nav-link {
+    color: #d4c2ff;
+}
+.sombre .text-muted {
+    color: #b8b4c8 !important;
+}
+.sombre .btn-verre, .sombre .langue span {
+    border-color: #d4c2ff;
+    color: #d4c2ff;
+}
+.sombre .langue span.actif {
+    color: white;
 }

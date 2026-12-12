@@ -7,10 +7,11 @@
         <h1 class="h3">Inscription</h1>
 
         {% if merci %}
-            <div class="alert alert-success">Merci {{ prenom }} ! Vous pouvez imprimer mon CV en PDF.</div>
-            <a class="btn btn-degrade" href="{{ path('app_cv', {imprimer: 1}) }}">Imprimer mon CV</a>
+            <div class="alert alert-success">Merci {{ prenom }} ! Vous pouvez récupérer mon CV en PDF ou en Word.</div>
+            <a class="btn btn-degrade" href="{{ path('app_cv', {imprimer: 1}) }}">Imprimer mon CV (PDF)</a>
+            <a class="btn btn-verre" href="{{ asset('cv.docx') }}" download>Télécharger mon CV (Word)</a>
         {% else %}
-            <p class="text-muted">Inscrivez-vous pour pouvoir imprimer mon CV en PDF.</p>
+            <p class="text-muted">Inscrivez-vous pour pouvoir récupérer mon CV en PDF ou en Word.</p>
 
             {# data-turbo="false" sinon Turbo bloque l'envoi du formulaire #}
             <form method="post" data-turbo="false">
