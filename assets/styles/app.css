@@ -1,3 +1,8 @@
+/* couleur principale du site : la changer ici change tout le site */
+:root {
+    --couleur: #6a3fc1;
+}
+
 /* fond dégradé sur tout le site */
 body {
     background: linear-gradient(135deg, #a18cd1, #fbc2eb, #8fd3f4) fixed;
@@ -13,30 +18,31 @@ body {
 }
 
 h1 {
-    color: #5a2ca0;
+    color: var(--couleur);
 }
 
 .navbar .nav-link:hover, .navbar .nav-link.active {
-    color: #5a2ca0;
+    color: var(--couleur);
     font-weight: bold;
 }
 
 /* boutons violets qui foncent au survol */
 .btn-degrade {
-    background: #6a3fc1;
+    background: var(--couleur);
     color: white;
 }
 .btn-degrade:hover {
-    background: #4a2590;
+    background: var(--couleur);
+    filter: brightness(0.8);
     color: white;
 }
 
 .btn-verre {
-    border: 1px solid #6a3fc1;
-    color: #6a3fc1;
+    border: 1px solid var(--couleur);
+    color: var(--couleur);
 }
 .btn-verre:hover {
-    background: #6a3fc1;
+    background: var(--couleur);
     color: white;
 }
 
@@ -46,10 +52,10 @@ h1 {
     border-radius: 6px;
     cursor: pointer;
     font-weight: bold;
-    color: #6a3fc1;
+    color: var(--couleur);
 }
 .langue span.actif {
-    background: #6a3fc1;
+    background: var(--couleur);
     color: white;
 }
 
