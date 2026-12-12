@@ -23,9 +23,9 @@ final class PortailController extends AbstractController
     public function loisirs(): Response
     {
         $loisirs = [
-            ['titre' => 'Sport', 'image' => 'images/sport.svg', 'texte' => 'Je pratique le football avec mes amis chaque semaine.'],
-            ['titre' => 'Musique', 'image' => 'images/musique.svg', 'texte' => "J'écoute beaucoup de musique et j'aime découvrir de nouveaux artistes."],
-            ['titre' => 'Informatique', 'image' => 'images/informatique.svg', 'texte' => "J'aime monter des PC et tester des réseaux chez moi."],
+            ['titre' => 'Cybersécurité', 'image' => 'images/cybersecurite.svg', 'texte' => "Je suis le cours Cisco NetAcad sur la cybersécurité et j'aime comprendre comment on protège un réseau."],
+            ['titre' => 'Jeux vidéo', 'image' => 'images/jeux.svg', 'texte' => "J'aime jouer en ligne avec mes amis, surtout aux jeux d'équipe et de stratégie."],
+            ['titre' => 'Salle de sport', 'image' => 'images/sport.svg', 'texte' => "Je vais à la salle plusieurs fois par semaine pour garder la forme et me vider la tête."],
         ];
 
         return $this->render('portail/loisirs.html.twig', [
@@ -38,20 +38,22 @@ final class PortailController extends AbstractController
     {
         return $this->render('portail/cv.html.twig', [
             'poste' => 'Administrateur réseaux et sécurité',
-            'age' => 19,
+            'age' => 18,
             'formations' => [
-                ['date' => '2026 - 2029', 'titre' => 'BUT Réseaux et Télécommunications, Université Jean Monnet (Saint-Étienne)'],
+                ['date' => '2026 - 2029', 'titre' => 'BUT Réseaux et Télécommunications, IUT de Roanne'],
                 ['date' => '2026', 'titre' => 'Baccalauréat général'],
             ],
             'experiences' => [
-                ['date' => 'Été 2026', 'titre' => 'Job d\'été : employé polyvalent'],
-                ['date' => '2025', 'titre' => 'Stage d\'observation en entreprise informatique'],
+                ['date' => 'Juillet 2026', 'titre' => "CDD chez Elis, entreprise de nettoyage et d'hygiène"],
+                ['date' => 'Juin 2023', 'titre' => 'Stage en épicerie (2 semaines) : accueil et conseil client, caisse, mise en rayon'],
+                ['date' => 'Décembre 2021', 'titre' => 'Stage en restauration rapide (1 semaine) : accueil, préparation des commandes, service'],
             ],
             'competences' => [
-                'Réseaux : adressage IP, câblage, configuration de switchs et routeurs',
-                'Programmation : Python, HTML/CSS, Symfony',
-                'Systèmes : Windows, Linux (bases)',
-                'Langues : Français, Anglais',
+                'Réseaux : adressage IP, câblage, configuration de switchs Cisco (VLAN)',
+                'Systèmes : Linux en ligne de commande, Windows',
+                'Programmation : Python, C, HTML/CSS, Symfony',
+                'Relation client, travail en équipe, sens de l\'organisation',
+                'Langues : français, anglais (B2)',
             ],
         ]);
     }
