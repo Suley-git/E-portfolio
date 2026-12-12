@@ -23,7 +23,7 @@ final class PortailController extends AbstractController
     public function loisirs(): Response
     {
         $loisirs = [
-            ['titre' => 'Cybersécurité', 'image' => 'images/cybersecurite.svg', 'texte' => "Je suis le cours Cisco NetAcad sur la cybersécurité et j'aime comprendre comment on protège un réseau."],
+            ['titre' => 'Cybersécurité', 'image' => 'images/cybersecurite.svg', 'texte' => "J'ai obtenu le certificat Cisco « Introduction à la cybersécurité » et j'aime comprendre comment on protège un réseau."],
             ['titre' => 'Jeux vidéo', 'image' => 'images/jeux.svg', 'texte' => "J'aime jouer en ligne avec mes amis, surtout aux jeux d'équipe et de stratégie."],
             ['titre' => 'Salle de sport', 'image' => 'images/sport.svg', 'texte' => "Je vais à la salle plusieurs fois par semaine pour garder la forme et me vider la tête."],
         ];
@@ -41,6 +41,7 @@ final class PortailController extends AbstractController
             'age' => 18,
             'formations' => [
                 ['date' => '2026 - 2029', 'titre' => 'BUT Réseaux et Télécommunications, IUT de Roanne'],
+                ['date' => 'Septembre 2026', 'titre' => 'Certificat Cisco Networking Academy : Introduction à la cybersécurité'],
                 ['date' => '2026', 'titre' => 'Baccalauréat général'],
             ],
             'experiences' => [
