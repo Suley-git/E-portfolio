@@ -1,24 +1,24 @@
-{# Page d'accueil, EN ANGLAIS (demandé pour l'oral) #}
 {% extends 'base.html.twig' %}
 
-{% block title %}Home{% endblock %}
+{% block title %}Accueil{% endblock %}
 
 {% block body %}
-    {# Bandeau de présentation #}
-    <div class="p-5 mb-4 bg-light rounded-3">
-        <h1 class="display-5">Suleyman DJA-BOUABDALLAH</h1>
-        <p class="text-muted">First-year student, BUT Networks and Telecommunications - TP group {{ groupeTp }}</p>
+    <div class="verre p-5 mb-4">
+        <h1 class="display-5 fw-bold titre-degrade">Suleyman DJA-BOUABDALLAH</h1>
+        <p class="fs-5">Étudiant en 1re année de BUT Réseaux et Télécommunications - groupe TP {{ groupeTp }}</p>
         <p class="lead">
-            Passionate about networks and IT, I am looking for a work-study contract
-            or an internship to put my skills into practice.
+            Passionné par les réseaux et l'informatique, je cherche une alternance
+            ou un stage pour mettre mes compétences en pratique.
         </p>
-        <a class="btn btn-primary" href="{{ path('app_cv') }}">See my resume</a>
+        <a class="btn btn-degrade" href="{{ path('app_cv') }}">Voir mon CV</a>
     </div>
 
-    {# Le "container" Bootswatch "Pour en savoir plus" qui mène à la page loisirs #}
-    <div class="container border rounded-3 p-4">
-        <h2>Find out more <small class="text-muted">(Pour en savoir plus)</small></h2>
-        <p>Discover my hobbies, my passions and my projects, with pictures.</p>
-        <a class="btn btn-outline-primary" href="{{ path('app_loisirs') }}">Find out more</a>
+    {# container "Pour en savoir plus" demandé dans le cahier des charges #}
+    <div class="container card p-4">
+        <h2>Pour en savoir plus</h2>
+        <p>Découvrez mes loisirs, mes passions et mes projets.</p>
+        <div>
+            <a class="btn btn-verre" href="{{ path('app_loisirs') }}">Pour en savoir plus</a>
+        </div>
     </div>
 {% endblock %}

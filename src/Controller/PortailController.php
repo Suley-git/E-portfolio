@@ -7,13 +7,9 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-// Ce contrôleur gère toutes les pages du site.
-// Une méthode = une page :
-//   - #[Route('/adresse', name: 'nom')] dit à quelle adresse répond la page
-//   - $this->render('fichier.html.twig', [données]) affiche le template avec ces données
 final class PortailController extends AbstractController
 {
-    // Page d'accueil (en anglais), adresse : /
+    // page d'accueil (en anglais)
     #[Route('/', name: 'app_accueil')]
     public function accueil(): Response
     {
@@ -22,11 +18,10 @@ final class PortailController extends AbstractController
         ]);
     }
 
-    // Page "Pour en savoir plus" : mes loisirs avec photos, adresse : /loisirs
+    // page "Pour en savoir plus"
     #[Route('/loisirs', name: 'app_loisirs')]
     public function loisirs(): Response
     {
-        // Chaque loisir : un titre, une image (rangée dans public/images) et un texte
         $loisirs = [
             ['titre' => 'Sport', 'image' => 'images/sport.svg', 'texte' => 'Je pratique le football avec mes amis chaque semaine.'],
             ['titre' => 'Musique', 'image' => 'images/musique.svg', 'texte' => "J'écoute beaucoup de musique et j'aime découvrir de nouveaux artistes."],
@@ -38,7 +33,6 @@ final class PortailController extends AbstractController
         ]);
     }
 
-    // Page CV, adresse : /cv
     #[Route('/cv', name: 'app_cv')]
     public function cv(): Response
     {
@@ -50,8 +44,8 @@ final class PortailController extends AbstractController
                 ['date' => '2026', 'titre' => 'Baccalauréat général'],
             ],
             'experiences' => [
-                ['date' => 'Été 2026', 'titre' => 'Job d\'été : employé polyvalent (exemple, à adapter)'],
-                ['date' => '2025', 'titre' => 'Stage d\'observation en entreprise informatique (exemple, à adapter)'],
+                ['date' => 'Été 2026', 'titre' => 'Job d\'été : employé polyvalent'],
+                ['date' => '2025', 'titre' => 'Stage d\'observation en entreprise informatique'],
             ],
             'competences' => [
                 'Réseaux : adressage IP, câblage, configuration de switchs et routeurs',
@@ -62,15 +56,10 @@ final class PortailController extends AbstractController
         ]);
     }
 
-    // Page E-portfolio de compétences, adresse : /portfolio
     #[Route('/portfolio', name: 'app_portfolio')]
     public function portfolio(): Response
     {
-        // Les 3 compétences du BUT R&T en 1re année. Pour chacune :
-        //   - niveau : mon auto-évaluation sur 4 (1 = débutant, 4 = autonome)
-        //   - synthese : ce que je sais faire aujourd'hui
-        //   - preuves : un extrait ciblé par apprentissage critique (AC), avec son image dans public/images/portfolio
-        //   - analyse et progression : mon analyse réflexive (modèle de Gibbs) et mon plan pour progresser
+        // niveau = mon auto-évaluation sur 4
         $competences = [
             [
                 'nom' => 'RT1 - Administrer les réseaux et l\'Internet',
@@ -160,23 +149,15 @@ final class PortailController extends AbstractController
         ]);
     }
 
-    // Formulaire d'inscription (sans base de données), adresse : /inscription
-    // Une fois le formulaire bien rempli, le visiteur peut imprimer mon CV en PDF.
+    // formulaire sans base de données pour imprimer mon CV
     #[Route('/inscription', name: 'app_inscription')]
     public function inscription(Request $request): Response
     {
-        // On récupère ce que le visiteur a tapé (vide si le formulaire n'a pas été envoyé)
-        $nom = trim($request->request->get('nom', ''));
-        $prenom = trim($request->request->get('prenom', ''));
-        $email = trim($request->request->get('email', ''));
-
-        // Le formulaire a-t-il été envoyé ? Et est-il bien rempli ?
-        $envoye = $request->isMethod('POST');
-        $valide = $envoye && $nom !== '' && $prenom !== '' && filter_var($email, FILTER_VALIDATE_EMAIL);
+        $prenom = $request->request->get('prenom');
+        $merci = $request->isMethod('POST') && $prenom && $request->request->get('nom') && $request->request->get('email');
 
         return $this->render('portail/inscription.html.twig', [
-            'envoye' => $envoye,
-            'valide' => $valide,
+            'merci' => $merci,
             'prenom' => $prenom,
         ]);
     }

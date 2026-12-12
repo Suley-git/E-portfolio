@@ -1,25 +1,14 @@
-# E-portfolio : Suleyman Dja-Bouabdallah
+# E-portfolio - Suleyman Dja-Bouabdallah
 
-Site de présentation (SAE1.04, BUT R&T 1re année) réalisé avec **Symfony 7.4** et **Bootstrap (thème Bootswatch Flatly)**.
+Site de présentation fait avec Symfony pour la SAE1.04 (BUT R&T 1re année).
 
-Pages : Accueil (anglais), Loisirs, CV, E-portfolio de compétences, Inscription (formulaire → CV en PDF).
+## Lancer le site
 
-## Lancer le projet
-
-Prérequis : PHP 8.3 ou plus, Composer (ou Symfony CLI).
-
-```bash
+```
 git clone https://github.com/Suley-git/E-portfolio.git
 cd E-portfolio
-composer install          # ou : symfony composer install
-symfony serve --no-tls    # ou : php -S 127.0.0.1:8000 -t public
+symfony composer install
+symfony serve
 ```
 
-Puis ouvrir http://127.0.0.1:8000
-
-## Organisation
-
-- `src/Controller/PortailController.php` : une méthode (et une route) par page
-- `templates/base.html.twig` : squelette commun (thème, menu, pied de page)
-- `templates/portail/` : une vue Twig par page
-- `public/images/` : images du site
+Puis aller sur http://127.0.0.1:8000

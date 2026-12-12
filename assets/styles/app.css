@@ -1,1 +1,108 @@
-/* Le style du site vient du thème Bootswatch et du <style> de templates/base.html.twig */
+/* fond dégradé sur tout le site */
+body {
+    background: linear-gradient(135deg, #a18cd1, #fbc2eb, #8fd3f4) fixed;
+    color: #2d2d3a;
+    top: 0 !important; /* Google Traduction décale la page, on l'annule */
+}
+
+/* effet verre dépoli : blanc transparent + flou */
+.verre, .card {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 16px;
+}
+
+.navbar .nav-link {
+    color: #2d2d3a;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+.navbar .nav-link:hover, .navbar .nav-link.active {
+    background: rgba(255, 255, 255, 0.6);
+    color: #6a11cb;
+}
+
+/* bouton principal en dégradé, qui change de couleur au survol */
+.btn-degrade {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    transition: background 0.3s, transform 0.2s;
+}
+.btn-degrade:hover {
+    background: linear-gradient(90deg, #2575fc, #00c6fb);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* bouton secondaire en verre */
+.btn-verre {
+    background: rgba(255, 255, 255, 0.5);
+    color: #6a11cb;
+    border: 1px solid #6a11cb;
+    border-radius: 20px;
+    transition: background 0.3s, color 0.3s;
+}
+.btn-verre:hover {
+    background: #6a11cb;
+    color: white;
+}
+
+/* interrupteur FR | EN */
+.langue {
+    display: flex;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    padding: 3px;
+    cursor: pointer;
+    user-select: none;
+}
+.langue span {
+    padding: 2px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #6a11cb;
+    transition: background 0.3s, color 0.3s;
+}
+.langue span.actif {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    color: white;
+}
+
+.titre-degrade {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.carte-img {
+    height: 200px;
+    object-fit: cover;
+    border-radius: 16px 16px 0 0;
+}
+
+.preuve-img {
+    height: 200px;
+    object-fit: contain;
+    background: white;
+    border-radius: 16px 16px 0 0;
+}
+
+/* cache la barre ajoutée par Google Traduction */
+iframe.skiptranslate, .goog-te-banner-frame {
+    display: none !important;
+}
+
+/* impression du CV en PDF : pas de menu, fond blanc */
+@media print {
+    nav, footer {
+        display: none !important;
+    }
+    body, .card {
+        background: white !important;
+    }
+}

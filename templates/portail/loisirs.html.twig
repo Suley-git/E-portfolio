@@ -1,22 +1,18 @@
-{# Page "Pour en savoir plus" : mes loisirs avec photos #}
 {% extends 'base.html.twig' %}
 
 {% block title %}Mes loisirs{% endblock %}
 
 {% block body %}
-    <h1 class="mb-4">Mes loisirs et passions</h1>
+    <h1 class="mb-4 titre-degrade fw-bold">Mes loisirs et passions</h1>
 
-    {# Une "row" Bootstrap = une ligne ; chaque "col-md-4" prend 1/3 de la largeur #}
     <div class="row">
-        {# Boucle : on affiche une carte pour chaque loisir envoyé par le contrôleur #}
         {% for loisir in loisirs %}
             <div class="col-md-4 mb-4">
                 <div class="card h-100">
-                    {# asset() donne le bon chemin vers un fichier du dossier public/ #}
-                    <img src="{{ asset(loisir.image) }}" class="card-img-top carte-img" alt="{{ loisir.titre }}">
+                    <img src="{{ asset(loisir.image) }}" class="carte-img" alt="{{ loisir.titre }}">
                     <div class="card-body">
-                        <h2 class="h5 card-title">{{ loisir.titre }}</h2>
-                        <p class="card-text">{{ loisir.texte }}</p>
+                        <h2 class="h5">{{ loisir.titre }}</h2>
+                        <p>{{ loisir.texte }}</p>
                     </div>
                 </div>
             </div>

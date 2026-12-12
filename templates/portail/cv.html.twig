@@ -1,43 +1,41 @@
-{# Page CV #}
 {% extends 'base.html.twig' %}
 
 {% block title %}Mon CV{% endblock %}
 
 {% block body %}
-    {# En-tête : le poste de mes rêves #}
-    <header class="text-center mb-4">
-        <h1>{{ poste }}</h1>
-        <p class="lead">Suleyman DJA-BOUABDALLAH, {{ age }} ans</p>
+    <header class="verre text-center p-4 mb-4">
+        <h1 class="titre-degrade fw-bold">{{ poste }}</h1>
+        <p class="lead mb-0">Suleyman DJA-BOUABDALLAH, {{ age }} ans</p>
     </header>
 
-    <section class="mb-4">
-        <h2 class="border-bottom">Formations</h2>
-        <ul class="list-unstyled">
+    <section class="card p-4 mb-4">
+        <h2 class="h4 titre-degrade">Formations</h2>
+        <ul class="mb-0">
             {% for formation in formations %}
                 <li><strong>{{ formation.date }}</strong> : {{ formation.titre }}</li>
             {% endfor %}
         </ul>
     </section>
 
-    <section class="mb-4">
-        <h2 class="border-bottom">Expériences Professionnelles</h2>
-        <ul class="list-unstyled">
+    <section class="card p-4 mb-4">
+        <h2 class="h4 titre-degrade">Expériences Professionnelles</h2>
+        <ul class="mb-0">
             {% for experience in experiences %}
                 <li><strong>{{ experience.date }}</strong> : {{ experience.titre }}</li>
             {% endfor %}
         </ul>
     </section>
 
-    <section class="mb-4">
-        <h2 class="border-bottom">Compétences</h2>
-        <ul>
+    <section class="card p-4 mb-4">
+        <h2 class="h4 titre-degrade">Compétences</h2>
+        <ul class="mb-0">
             {% for competence in competences %}
                 <li>{{ competence }}</li>
             {% endfor %}
         </ul>
     </section>
 
-    {# Si on arrive depuis le formulaire (adresse /cv?imprimer=1), la fenêtre d'impression s'ouvre #}
+    {# venu du formulaire (/cv?imprimer=1) : on ouvre l'impression #}
     {% if app.request.query.get('imprimer') %}
         <script>window.print();</script>
     {% endif %}
