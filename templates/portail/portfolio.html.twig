@@ -1,0 +1,54 @@
+{# Page E-portfolio : pour chaque compétence, auto-évaluation, preuves (images) et analyse réflexive #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon E-portfolio{% endblock %}
+
+{% block body %}
+    <h1>Mon E-portfolio de compétences</h1>
+    <p class="lead mb-4">
+        Pour chaque compétence du BUT R&T : mon niveau, mes preuves (cliquez sur une image pour l'agrandir)
+        et mon analyse réflexive.
+    </p>
+
+    {# Boucle 1 : une carte par compétence #}
+    {% for competence in competences %}
+        <section class="card mb-4">
+            <div class="card-header">
+                <h2 class="h4">{{ competence.nom }}</h2>
+                {# Barre d'auto-évaluation : niveau sur 4, donc 25 % par niveau #}
+                <div class="d-flex align-items-center">
+                    <span class="me-2 small">Auto-évaluation : {{ competence.niveau }}/4</span>
+                    <div class="progress flex-grow-1">
+                        <div class="progress-bar" style="width: {{ competence.niveau * 25 }}%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <p>{{ competence.synthese }}</p>
+
+                {# Boucle 2 : les preuves de cette compétence, 3 par ligne #}
+                <div class="row">
+                    {% for preuve in competence.preuves %}
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                {# target="_blank" : l'image s'ouvre en grand dans un nouvel onglet #}
+                                <a href="{{ asset(preuve.image) }}" target="_blank">
+                                    <img src="{{ asset(preuve.image) }}" class="card-img-top preuve-img" alt="{{ preuve.titre }}">
+                                </a>
+                                <div class="card-body">
+                                    <span class="badge bg-primary">{{ preuve.ac }}</span>
+                                    <h3 class="h6 mt-2">{{ preuve.titre }}</h3>
+                                    <p class="small mb-0">{{ preuve.texte }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <p><strong>Analyse réflexive :</strong> {{ competence.analyse }}</p>
+                <p class="mb-0"><strong>Pour progresser :</strong> {{ competence.progression }}</p>
+            </div>
+        </section>
+    {% endfor %}
+{% endblock %}

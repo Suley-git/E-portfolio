@@ -1,20 +1,24 @@
+{# Page d'accueil, EN ANGLAIS (demandé pour l'oral) #}
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello PortailController!{% endblock %}
+{% block title %}Home{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+    {# Bandeau de présentation #}
+    <div class="p-5 mb-4 bg-light rounded-3">
+        <h1 class="display-5">Suleyman DJA-BOUABDALLAH</h1>
+        <p class="text-muted">First-year student, BUT Networks and Telecommunications - TP group {{ groupeTp }}</p>
+        <p class="lead">
+            Passionate about networks and IT, I am looking for a work-study contract
+            or an internship to put my skills into practice.
+        </p>
+        <a class="btn btn-primary" href="{{ path('app_cv') }}">See my resume</a>
+    </div>
 
-<div class="example-wrapper">
-    <h1>Salut {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/A1_Dja-bouabdallah_Suleyman/src/Controller/PortailController.php</code></li>
-        <li>Your template at <code>C:/A1_Dja-bouabdallah_Suleyman/templates/portail/index.html.twig</code></li>
-    </ul>
-</div>
+    {# Le "container" Bootswatch "Pour en savoir plus" qui mène à la page loisirs #}
+    <div class="container border rounded-3 p-4">
+        <h2>Find out more <small class="text-muted">(Pour en savoir plus)</small></h2>
+        <p>Discover my hobbies, my passions and my projects, with pictures.</p>
+        <a class="btn btn-outline-primary" href="{{ path('app_loisirs') }}">Find out more</a>
+    </div>
 {% endblock %}

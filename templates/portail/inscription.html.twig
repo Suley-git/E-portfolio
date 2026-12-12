@@ -1,0 +1,42 @@
+{# Formulaire d'inscription (sans base de données) pour pouvoir imprimer mon CV #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+    <h1>Inscription</h1>
+
+    {% if valide %}
+        {# Formulaire bien rempli : on remercie et on propose le CV en PDF #}
+        <div class="alert alert-success">
+            Merci {{ prenom }} ! Vous pouvez maintenant imprimer mon CV.
+            Dans la fenêtre d'impression, choisissez « Enregistrer au format PDF ».
+        </div>
+        <a class="btn btn-success" href="{{ path('app_cv', {imprimer: 1}) }}">Imprimer mon CV (PDF)</a>
+    {% else %}
+        {# Formulaire envoyé mais mal rempli : message d'erreur #}
+        {% if envoye %}
+            <div class="alert alert-danger">Merci de remplir tous les champs avec un e-mail valide.</div>
+        {% endif %}
+
+        <p>Remplissez ce formulaire pour pouvoir imprimer mon CV au format PDF.</p>
+
+        {# method="post" : les données sont envoyées à la même page, le contrôleur les vérifie #}
+        {# data-turbo="false" : envoi classique du formulaire (sinon Turbo, installé avec Symfony, le bloque) #}
+        <form method="post" class="col-md-6" data-turbo="false">
+            <div class="mb-3">
+                <label for="nom" class="form-label">Nom</label>
+                <input type="text" id="nom" name="nom" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="prenom" class="form-label">Prénom</label>
+                <input type="text" id="prenom" name="prenom" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">E-mail</label>
+                <input type="email" id="email" name="email" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Valider</button>
+        </form>
+    {% endif %}
+{% endblock %}
