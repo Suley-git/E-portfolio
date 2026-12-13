@@ -44,7 +44,7 @@ final class PortailController extends AbstractController
         return $this->render('portail/cv.html.twig', [
             'merci' => $merci,
             'prenom' => $prenom,
-            'poste' => 'Administrateur réseaux et sécurité',
+            'poste' => 'Étudiant en BUT Réseaux et Télécommunications',
             'age' => 18,
             'formations' => [
                 ['date' => '2026 - 2029', 'titre' => 'BUT Réseaux et Télécommunications, IUT de Roanne'],
