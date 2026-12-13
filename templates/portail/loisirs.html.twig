@@ -1,3 +1,4 @@
+{# extends : la page reprend base.html.twig (menu, pied de page, CSS) et remplit le bloc body #}
 {% extends 'base.html.twig' %}
 
 {% block title %}Mes loisirs{% endblock %}
@@ -6,9 +7,11 @@
     <h1 class="mb-4">Mes loisirs et passions</h1>
 
     <div class="row">
+        {# une carte par loisir : la liste vient de la méthode loisirs() du contrôleur #}
         {% for loisir in loisirs %}
             <div class="col-md-4 mb-4">
                 <div class="card h-100">
+                    {# asset() va chercher l'image dans le dossier public/ #}
                     <img src="{{ asset(loisir.image) }}" class="carte-img" alt="{{ loisir.titre }}">
                     <div class="card-body">
                         <h2 class="h5">{{ loisir.titre }}</h2>

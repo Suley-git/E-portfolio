@@ -9,7 +9,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class PortailController extends AbstractController
 {
-    // page d'accueil (en anglais)
+    // page d'accueil
     #[Route('/', name: 'app_accueil')]
     public function accueil(): Response
     {
@@ -18,7 +18,7 @@ final class PortailController extends AbstractController
         ]);
     }
 
-    // page "Pour en savoir plus"
+    // page "Pour en savoir plus" : mes loisirs (présentée en anglais à l'oral)
     #[Route('/loisirs', name: 'app_loisirs')]
     public function loisirs(): Response
     {
@@ -33,10 +33,17 @@ final class PortailController extends AbstractController
         ]);
     }
 
+    // page CV : affiche le CV et le formulaire pour le télécharger
     #[Route('/cv', name: 'app_cv')]
-    public function cv(): Response
+    public function cv(Request $request): Response
     {
+        // formulaire sans base de données : on vérifie juste que les 3 champs sont remplis
+        $prenom = $request->request->get('prenom');
+        $merci = $request->isMethod('POST') && $prenom && $request->request->get('nom') && $request->request->get('email');
+
         return $this->render('portail/cv.html.twig', [
+            'merci' => $merci,
+            'prenom' => $prenom,
             'poste' => 'Administrateur réseaux et sécurité',
             'age' => 18,
             'formations' => [
@@ -59,6 +66,7 @@ final class PortailController extends AbstractController
         ]);
     }
 
+    // page E-portfolio : mes compétences du BUT avec une preuve par apprentissage critique (AC)
     #[Route('/portfolio', name: 'app_portfolio')]
     public function portfolio(): Response
     {
@@ -152,16 +160,4 @@ final class PortailController extends AbstractController
         ]);
     }
 
-    // formulaire sans base de données pour imprimer mon CV
-    #[Route('/inscription', name: 'app_inscription')]
-    public function inscription(Request $request): Response
-    {
-        $prenom = $request->request->get('prenom');
-        $merci = $request->isMethod('POST') && $prenom && $request->request->get('nom') && $request->request->get('email');
-
-        return $this->render('portail/inscription.html.twig', [
-            'merci' => $merci,
-            'prenom' => $prenom,
-        ]);
-    }
 }

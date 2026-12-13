@@ -1,3 +1,4 @@
+{# extends : la page reprend base.html.twig (menu, pied de page, CSS) et remplit le bloc body #}
 {% extends 'base.html.twig' %}
 
 {% block title %}Mon E-portfolio{% endblock %}
@@ -6,6 +7,7 @@
     <h1 class="fw-bold">Mon E-portfolio</h1>
     <p class="lead mb-4">Mes compétences du BUT R&T, avec mes preuves (cliquez sur une image pour l'agrandir).</p>
 
+    {# 1re boucle : une section par compétence (RT1, RT2, RT3) #}
     {% for competence in competences %}
         <section class="card mb-5">
             <div class="card-body p-4">
@@ -14,6 +16,7 @@
                 <p>{{ competence.synthese }}</p>
 
                 <div class="row">
+                    {# 2e boucle : une carte par preuve, avec son apprentissage critique (AC) #}
                     {% for preuve in competence.preuves %}
                         <div class="col-md-4 mb-3">
                             <div class="card h-100">

@@ -108,3 +108,11 @@ body.sombre {
 .sombre .langue span.actif {
     color: white;
 }
+
+/* photo ronde en haut du CV */
+.photo-cv {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+}

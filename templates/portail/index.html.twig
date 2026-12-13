@@ -1,3 +1,4 @@
+{# extends : la page reprend base.html.twig (menu, pied de page, CSS) et remplit le bloc body #}
 {% extends 'base.html.twig' %}
 
 {% block title %}Accueil{% endblock %}
@@ -5,11 +6,13 @@
 {% block body %}
     <div class="verre p-5 mb-4">
         <h1 class="display-5 fw-bold">Suleyman DJA-BOUABDALLAH</h1>
+        {# groupeTp est une variable envoyée par la méthode accueil() du contrôleur #}
         <p class="fs-5">Étudiant en 1re année de BUT Réseaux et Télécommunications - groupe TP {{ groupeTp }}</p>
         <p class="lead">
             Passionné par les réseaux et l'informatique, je cherche une alternance
             ou un stage pour mettre mes compétences en pratique.
         </p>
+        {# path('app_cv') crée le lien à partir du nom de la route #}
         <a class="btn btn-degrade" href="{{ path('app_cv') }}">Voir mon CV</a>
     </div>
 

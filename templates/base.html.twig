@@ -1,3 +1,4 @@
+{# squelette commun à toutes les pages : chaque page remplit le bloc body #}
 <!DOCTYPE html>
 <html lang="fr">
     <head>
@@ -9,12 +10,14 @@
         {# thème Bootswatch Pulse, personnalisé dans assets/styles/app.css #}
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/pulse/bootstrap.min.css">
 
+        {# importmap charge assets/app.js, qui importe mon CSS assets/styles/app.css #}
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
     </head>
     <body class="d-flex flex-column min-vh-100">
 
+        {# menu : la classe active surligne la page où on est #}
         <nav class="navbar navbar-expand verre sticky-top">
             <div class="container flex-wrap">
                 <a class="navbar-brand fw-bold" href="{{ path('app_accueil') }}">Suleyman D.</a>
@@ -23,7 +26,6 @@
                     <li class="nav-item"><a class="nav-link {{ app.current_route == 'app_loisirs' ? 'active' }}" href="{{ path('app_loisirs') }}">Loisirs</a></li>
                     <li class="nav-item"><a class="nav-link {{ app.current_route == 'app_cv' ? 'active' }}" href="{{ path('app_cv') }}">CV</a></li>
                     <li class="nav-item"><a class="nav-link {{ app.current_route == 'app_portfolio' ? 'active' }}" href="{{ path('app_portfolio') }}">Portfolio</a></li>
-                    <li class="nav-item"><a class="nav-link {{ app.current_route == 'app_inscription' ? 'active' }}" href="{{ path('app_inscription') }}">Inscription</a></li>
                 </ul>
                 {# interrupteur de langue : traduit tout le site avec Google Traduction #}
                 <div class="langue notranslate d-flex gap-1" onclick="traduire()">
@@ -35,6 +37,7 @@
             </div>
         </nav>
 
+        {# ici s'affiche le contenu de chaque page #}
         <main class="container my-4 flex-grow-1">
             {% block body %}{% endblock %}
         </main>
